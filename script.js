@@ -87,14 +87,24 @@
     });
   };
 
-  if (reduce || !("IntersectionObserver" in window)) {
-    $$("[data-rv]").forEach((el) => { el.classList.add("in"); el.style.overflow = ""; });
+  const startReveals = () => {
+    if (reduce || !("IntersectionObserver" in window)) {
+      $$("[data-rv]").forEach((el) => { el.classList.add("in"); el.style.overflow = ""; });
+    } else {
+      io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) reveal(en.target); });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+      $$("[data-rv]").forEach((el) => io.observe(el));
+      setInterval(sweep, 400);
+    }
+  };
+
+  // The home page plays a logo intro first (controller is inline in index.html);
+  // hold the reveals until it finishes so the hero animates in as it fades.
+  if (document.documentElement.classList.contains("intro-on")) {
+    document.addEventListener("intro:done", startReveals, { once: true });
   } else {
-    io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) reveal(en.target); });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
-    $$("[data-rv]").forEach((el) => io.observe(el));
-    setInterval(sweep, 400);
+    startReveals();
   }
 
   /* ---------- progress bar, header, parallax ---------- */

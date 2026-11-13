@@ -5,14 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>E&amp;B Studios — Film, Photo, Content &amp; Web</title>
   <meta name="description" content="E&B Studios handles your whole brand in one studio: film, stills, social content and the page it all lives on — scoped together after one free 30-minute consult." />
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      // Logo intro: once per session, skipped for reduced-motion visitors.
+      try {
+        if (!sessionStorage.getItem("eb-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("intro-on");
+      } catch (e) {}
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
+  <div class="intro-screen" id="intro" aria-hidden="true">
+    <video src="assets/video/intro.mp4" muted playsinline autoplay preload="auto"></video>
+  </div>
+  <script>
+    // Logo write-on, then fade into the page. Tap to skip; never blocks the page.
+    (function () {
+      var root = document.documentElement, intro = document.getElementById("intro");
+      if (!root.classList.contains("intro-on")) { intro.remove(); return; }
+      var video = intro.querySelector("video"), done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        try { sessionStorage.setItem("eb-intro", "1"); } catch (e) {}
+        intro.classList.add("out");
+        root.classList.remove("intro-on");
+        document.dispatchEvent(new Event("intro:done"));
+        setTimeout(function () { intro.remove(); }, 900);
+      }
+      video.addEventListener("ended", finish);
+      video.addEventListener("error", finish);
+      intro.addEventListener("click", finish);
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(finish); // autoplay blocked
+      setTimeout(finish, 7000);
+    })();
+  </script>
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"></div>
 
@@ -150,6 +185,6 @@
     <a class="mono" data-email href="mailto:ethanlong1102@gmail.com">ethanlong1102@gmail.com</a>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

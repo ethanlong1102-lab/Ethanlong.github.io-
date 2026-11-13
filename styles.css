@@ -653,3 +653,16 @@ textarea.fld { resize: vertical; }
   }
   .offer-feature .offer-list { margin-top: 0; padding-top: 0; border-top: 0; }
 }
+
+/* ---------- intro (home, once per session) ---------- */
+.intro-screen { display: none; }
+.intro-on .intro-screen, .intro-screen.out {
+  display: grid; place-items: center; overflow: hidden;
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--paper); cursor: pointer;
+  transition: opacity .8s ease;
+}
+.intro-screen.out { opacity: 0; pointer-events: none; }
+.intro-screen video { width: min(1200px, 100%); }
+@media (max-width: 640px) { .intro-screen video { width: 135%; max-width: none; } }
+.intro-on body { overflow: hidden; }
