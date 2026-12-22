@@ -1,186 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E&amp;B Studios — Film, Photo, Content &amp; Web</title>
-  <meta name="description" content="E&B Studios handles your whole brand in one studio: film, stills, social content and the page it all lives on — scoped together after one free 30-minute consult." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E&amp;B Studios — Elevate &amp; Brand</title>
+  <meta name="description" content="E&amp;B Studios: brand films, photography and content that lift a business. See the work, then book a free call.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="E&amp;B Studios">
+  <meta property="og:title" content="E&amp;B Studios — Elevate &amp; Brand">
+  <meta property="og:description" content="Brand films, photography and content that lift a business. See the work, then book a free call.">
+  <meta property="og:image" content="https://enbstudios.com/og.jpg">
+  <link rel="canonical" href="https://enbstudios.com/">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
+  <!-- page opens out of the lens on load (skipped for reduced motion or when jumping to a section) -->
   <script>
-    (function () {
-      var d = document.documentElement;
-      d.classList.add("js");
-      // Logo intro: once per session, skipped for reduced-motion visitors.
-      try {
-        if (!sessionStorage.getItem("eb-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("intro-on");
-      } catch (e) {}
-    })();
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  // the load-in plays when you arrive from outside or refresh, not when you come back from another page of the site
+  (function () {
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    var fromSite = false;
+    try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+    var play = nav.type === 'reload' || (nav.type !== 'back_forward' && !fromSite);
+    if (play && !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) document.documentElement.classList.add('intro');
+  })();
+</script>
+  <script type="module" crossorigin src="/assets/home-KjIkL91M.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/gsap-7O0DPNu3.js">
+  <link rel="modulepreload" crossorigin href="/assets/chrome-CExsLDp6.js">
+  <link rel="modulepreload" crossorigin href="/assets/pixelwipe-WS5c5gSM.js">
+  <link rel="modulepreload" crossorigin href="/assets/morph-ZESl7rxm.js">
+  <link rel="stylesheet" crossorigin href="/assets/chrome-Cub5935_.css">
+  <link rel="stylesheet" crossorigin href="/assets/home-BvYKayPP.css">
 </head>
 <body>
-  <div class="intro-screen" id="intro" aria-hidden="true">
-    <video src="assets/video/intro.mp4" muted playsinline autoplay preload="auto"></video>
+
+<header class="hdr" id="hdr">
+  <a class="hdr-logo" href="#top">E&amp;B Studios</a>
+  <nav class="hdr-nav" aria-label="Main">
+    <a href="#top">Home</a><a href="/services.html">Services</a><a href="#about">About</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="hdr-end">
+    <button class="sound" id="sound" type="button" aria-pressed="true"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-label">Sound on</span></button>
+    <a class="pill pill-red" href="/booking.html">Book a free call</a>
   </div>
-  <script>
-    // Logo write-on, then fade into the page. Tap to skip; never blocks the page.
-    (function () {
-      var root = document.documentElement, intro = document.getElementById("intro");
-      if (!root.classList.contains("intro-on")) { intro.remove(); return; }
-      var video = intro.querySelector("video"), done = false;
-      function finish() {
-        if (done) return;
-        done = true;
-        try { sessionStorage.setItem("eb-intro", "1"); } catch (e) {}
-        intro.classList.add("out");
-        root.classList.remove("intro-on");
-        document.dispatchEvent(new Event("intro:done"));
-        setTimeout(function () { intro.remove(); }, 900);
-      }
-      video.addEventListener("ended", finish);
-      video.addEventListener("error", finish);
-      intro.addEventListener("click", finish);
-      var playing = video.play();
-      if (playing && playing.catch) playing.catch(finish); // autoplay blocked
-      setTimeout(finish, 7000);
-    })();
-  </script>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="progress" aria-hidden="true"></div>
+</header>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="index.html" class="logo" aria-label="E&amp;B Studios home"><span class="logo-mark">E&amp;B</span><span class="logo-word">STUDIOS</span></a>
-      <nav class="nav" aria-label="Primary">
-        <a class="navl" href="work.html">Work</a>
-        <a class="navl" href="offers.html">Offers</a>
-        <a class="navl" href="#consult">Process</a>
-        <a class="navl" href="consult.html">Consult</a>
-      </nav>
-      <a class="btn btn-lime btn-sm" href="consult.html">Book a consult</a>
+<main>
+  <!-- 1. HERO: the name, as big as it gets. A soft blur follows the mouse. -->
+  <section id="top" class="hero" data-theme="light">
+    <div class="hero-top mono">
+      <span>E&amp;B Studios</span>
+      <span>Video · Photo · Drone · Brand</span>
+      <span class="hide-sm">Now booking 2027</span>
     </div>
-  </header>
-
-  <main id="main">
-    <div class="wrap">
-      <!-- hero -->
-      <section class="hero">
-        <div class="meta-row rv" data-rv>
-          <span class="with-dot"><span class="dot" aria-hidden="true"></span>FILM · PHOTO · CONTENT · WEB</span>
-          <span class="muted">BY APPOINTMENT</span>
-        </div>
-        <h1 class="h1 h1-hero">
-          <span class="lift" data-rv style="--d:.04s"><span>Your <em class="mark" data-rv><span data-wave="0.06">whole brand</span></em>,</span></span>
-          <span class="lift" data-rv style="--d:.13s"><span>handled by</span></span>
-          <span class="lift" data-rv style="--d:.22s"><span>one studio.</span></span>
-        </h1>
-        <div class="intro">
-          <p class="rv" data-rv style="--d:.08s">One package, one team, one price. The film, the stills, the month of social and the page it all lives on — scoped together after a single conversation.</p>
-          <div class="actions rv" data-rv style="--d:.18s">
-            <a class="btn btn-ink" href="consult.html">Book a consult <span class="ar">→</span></a>
-            <a class="btn btn-ghost" href="work.html">See the work</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- hero media -->
-      <section class="hero-media" aria-label="Recent work">
-        <div class="still framed wipe hero-main" data-rv>
-          <div class="ph">
-            <div class="px" data-parallax="26">
-              <img src="assets/img/il-aerial-night.jpg" alt="Aerial night view of a house outlined in permanent white lighting" />
-            </div>
-          </div>
-        </div>
-        <div class="hero-side">
-          <div class="still framed wipe" data-rv style="--d:.12s">
-            <div class="ph"><img class="pos-top" src="assets/img/il-hero.jpg" alt="Installer on a ladder fitting permanent lighting under a roofline" /></div>
-          </div>
-          <div class="still framed wipe" data-rv style="--d:.22s">
-            <div class="ph"><img src="assets/img/il-dusk-warm.jpg" alt="Home lit with warm permanent lighting at dusk" /></div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- marquee -->
-    <div class="marquee" aria-hidden="true">
-      <div class="mq-track">
-        <span>FILM</span><span class="sep">✳</span><span>PHOTO</span><span class="sep">✳</span><span>DRONE</span><span class="sep">✳</span><span>SOCIAL CONTENT</span><span class="sep">✳</span><span>WEB</span><span class="sep">✳</span><span>ONE PACKAGE</span><span class="sep">✳</span><span>ONE PRICE</span><span class="sep">✳</span>
-        <span>FILM</span><span class="sep">✳</span><span>PHOTO</span><span class="sep">✳</span><span>DRONE</span><span class="sep">✳</span><span>SOCIAL CONTENT</span><span class="sep">✳</span><span>WEB</span><span class="sep">✳</span><span>ONE PACKAGE</span><span class="sep">✳</span><span>ONE PRICE</span><span class="sep">✳</span>
+    <h1 class="wordmark" aria-label="Elevate and Brand">
+      <span class="wm-line" data-fit>Elevate</span>
+      <span class="wm-line wm-2" data-fit><span class="wm-amp">&amp;</span>Brand</span>
+    </h1>
+    <div class="hero-foot">
+      <p class="hero-lede">Brand films, photography and content for businesses ready to look like the best at what they do.</p>
+      <div class="hero-cta">
+        <a class="pill pill-ink" href="/booking.html">Book a free call <span aria-hidden="true">→</span></a>
+        <a class="link-mono" href="#work">See the work ↓</a>
       </div>
     </div>
+    <div class="blur-lens" id="blur-lens" aria-hidden="true"></div>
+  </section>
 
-    <div class="wrap">
-      <!-- consult pitch -->
-      <section id="consult" class="section">
-        <div class="split">
-          <div>
-            <p class="label rv" data-rv style="margin-bottom:16px">[ 01 ] THE CONSULT</p>
-            <h2 class="h2">
-              <span class="lift" data-rv><span>Let's find out what the</span></span>
-              <span class="lift" data-rv style="--d:.1s"><span><em class="mark" data-rv><span data-wave="0.06">right fit</span></em> is for you.</span></span>
-            </h2>
-            <p class="body rv" data-rv style="--d:.1s">We don't publish tiers, because tiers are guesses. We sit down for thirty minutes, hear what the work actually has to do, then within a day we <strong>go over the plan and pricing together</strong> — no line items you didn't ask for, nothing missing that you did.</p>
-          </div>
-          <div class="steps-panel rv" data-rv style="--d:.12s">
-            <div class="step"><h3>01 — WE LISTEN</h3><p>Goals, dates, audience, budget appetite. Honest answers, both directions.</p></div>
-            <div class="step"><h3>02 — WE SIMPLIFY</h3><p>Film, photo, content and web collapse into a single scope you can read in a minute.</p></div>
-            <div class="step"><h3>03 — WE GO OVER IT TOGETHER</h3><p>Within a day, we walk you through the plan, then talk price. If we're not the right fit, we'll say so.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- offers teaser -->
-      <section id="offers" class="section">
-        <div class="offer-teaser">
-          <div>
-            <p class="label rv" data-rv style="margin-bottom:16px">[ 02 ] OFFERS</p>
-            <h2 class="h2"><span class="lift" data-rv><span>What do we <em class="mark" data-rv><span data-wave="0.06">offer</span></em>?</span></span></h2>
-          </div>
-          <a class="btn btn-ghost rv" data-rv style="--d:.1s" href="offers.html">See the offers <span class="ar">→</span></a>
-        </div>
-      </section>
-
-      <!-- selected work -->
-      <section id="work" class="section section-last">
-        <div class="section-head">
-          <p class="label rv" data-rv>[ 03 ] SELECTED WORK</p>
-          <a class="navl link-strong rv" data-rv href="work.html">All projects →</a>
-        </div>
-        <div class="covers">
-          <a class="still framed wipe cover" data-rv href="work.html">
-            <div class="ph"><img src="assets/img/il-crew.jpg" alt="" loading="lazy" /></div>
-            <div class="cap"><h3>Brand work</h3><span>FILM · PHOTO · SOCIAL</span></div>
-          </a>
-          <a class="still framed wipe cover" data-rv style="--d:.1s" href="work.html">
-            <div class="ph"><img src="assets/img/tattoo-2.jpg" alt="" loading="lazy" /></div>
-            <div class="cap"><h3>Social content</h3><span>SHORT-FORM REEL</span></div>
-          </a>
-          <a class="still framed wipe cover" data-rv style="--d:.2s" href="work.html">
-            <div class="ph"><img src="assets/img/carshow-mustang.jpg" alt="" loading="lazy" /></div>
-            <div class="cap"><h3>Event coverage</h3><span>PHOTO SET</span></div>
-          </a>
-        </div>
-      </section>
+  <!-- 2. INFORMATION -->
+  <section id="info" class="info dark" data-theme="dark">
+    <p class="mono label">[ 01 ] what_i_do</p>
+    <p class="statement">E&amp;B is a creative marketing studio for brands ready to be seen. I plan it, shoot it, edit it and put it to work, so your story <em>gets heard</em>, from the first call to the final post.</p>
+    <div class="stats" data-placeholder>
+      <!-- Replace the data-count numbers with your real ones, then remove data-placeholder above -->
+      <div class="stat"><span class="stat-num"><span class="stat-n" data-count="40">0</span>+</span><span class="mono stat-l">Projects delivered</span></div>
+      <div class="stat"><span class="stat-num"><span class="stat-n" data-count="5">0</span></span><span class="mono stat-l">Years in business</span></div>
+      <div class="stat"><span class="stat-num"><span class="stat-n" data-count="24">0</span>h</span><span class="mono stat-l">Reply time</span></div>
+      <p class="dev-note mono">Sample numbers: put your real ones in index.html (data-count) and remove data-placeholder. Until then this row is hidden on the live site.</p>
     </div>
+  </section>
 
-    <!-- CTA band -->
-    <section class="cta-band">
-      <h2><span class="lift" data-rv><span><span data-wave="0.05">Thirty minutes before a dollar.</span></span></span></h2>
-      <p class="rv" data-rv style="--d:.1s">No sales pitch, no pressure. We talk, then within a day we go over the plan and pricing together.</p>
-      <div class="rv" data-rv style="--d:.18s"><a class="btn btn-ink" href="consult.html" style="padding:17px 34px;font-size:14.5px">Book a consult <span class="ar">→</span></a></div>
-    </section>
-  </main>
+  <!-- 3. SHOWREEL ─ self-contained. To remove it: delete this whole <section> and the "SHOWREEL" block in src/home.css. Nothing else depends on it. -->
+  <section id="reel" class="reel dark" data-theme="dark">
+    <div class="reel-head">
+      <p class="mono label">[ 02 ] showreel</p>
+      <h2 class="reel-title">2026 Show Reel</h2>
+    </div>
+    <div class="reel-frame" data-label="Drop your reel in /public/media/showreel.mp4" data-soon>
+      <video src="/media/showreel.mp4" poster="/media/showreel.jpg" controls playsinline preload="none"></video>
+      <span class="reel-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+    </div>
+  </section>
+  <!-- /SHOWREEL -->
 
-  <footer class="site-footer">
-    <span>© <span data-year>2026</span> E&amp;B Studios</span>
-    <a class="mono" data-email href="mailto:ethanlong1102@gmail.com">ethanlong1102@gmail.com</a>
-  </footer>
+  <!-- The glass lens drops here and breaks the dark section open -->
+  <div class="impact" id="impact" aria-hidden="true"></div>
 
-  <script src="script.js?v=2"></script>
+  <!-- 4. SELECTED WORK: each still is built from pixels. Hover to knock them away and see the real thing. -->
+  <section id="work" class="work" data-theme="light">
+    <div class="work-head">
+      <p class="mono label">[ 03 ] selected_work</p>
+      <h2 class="big">Selected work</h2>
+      <a class="link-mono" href="/work.html">All projects →</a>
+    </div>
+    <div class="work-grid">
+      <!-- For each project: set data-img to a still in /public/media (e.g. /media/project-1.jpg), then the name and type. -->
+      <a class="wk" data-cursor="view" href="/work.html" data-img="/media/lights-day-to-night.jpg" data-tone="0"><canvas></canvas><span class="wk-cap"><b>Day to Night</b><span class="mono">Innovative Lights</span></span></a>
+      <a class="wk" data-cursor="view" href="/work.html" data-img="/media/tattoo-session.jpg" data-focus=".5,.3" data-tone="1"><canvas></canvas><span class="wk-cap"><b>Tattoo Session</b><span class="mono">Tattoo studio</span></span></a>
+      <a class="wk" data-cursor="view" href="/work.html" data-img="/media/lookout.jpg" data-tone="2"><canvas></canvas><span class="wk-cap"><b>The Lookout</b><span class="mono">Photography</span></span></a>
+      <a class="wk" data-cursor="view" href="/work.html" data-img="/media/inner-gold-home.jpg" data-tone="3"><canvas></canvas><span class="wk-cap"><b>Inner Gold</b><span class="mono">Website concept</span></span></a>
+    </div>
+  </section>
+
+  <!-- 5. ABOUT ME -->
+  <section id="about" class="about" data-theme="light">
+    <div class="about-photo"><img src="/media/ethan.jpg" alt="Ethan, sitting at a wooden table in a dim restaurant, chin resting on one hand"></div>
+    <div class="about-copy">
+      <p class="mono label">[ 04 ] about_me</p>
+      <h2 class="big">About me</h2>
+      <p class="about-body">I'm Ethan, a 19-year-old creative marketer based in Iowa. I love helping people build their brand up, tell their story, and improve their business.</p>
+      <details class="about-more"><summary>Read more<i aria-hidden="true"></i></summary><div>
+        <p class="about-body">I've always been a creative person, and I really started getting more into the creative side of everything about a year ago.</p>
+        <p class="about-body">I'm very inspired by my dad, who passed away when I was a kid. He was a photographer, and I want to be a creative like him.</p>
+        <p class="about-body">The marketing side is the technical part, but it's also the fun part, when you mix creativity and marketing together. Building workflows and helping people out is something I really enjoy.</p>
+      </div></details>
+      <a class="pill pill-ink" href="/booking.html">Book a free call <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section id="faq" class="faq" data-theme="light">
+    <div class="faq-head">
+      <p class="mono label">[ 05 ] faq</p>
+      <h2 class="big">FAQ</h2>
+    </div>
+    <div class="faq-list">
+      <details><summary>What happens on the free call?<i aria-hidden="true"></i></summary><div><p>You tell me about your business, what you want people to feel, and where the content will live. You leave with a clear idea of what I'd make and what it costs. No payment, no commitment.</p></div></details>
+      <details><summary>How much does a brand film cost?<i aria-hidden="true"></i></summary><div><p>Every project is priced after the call, once I know the scope. You can book a single project, or work with me monthly for a steady flow of content.</p></div></details>
+      <details><summary>What else do you make?<i aria-hidden="true"></i></summary><div><p>Brand films are the main event. I also shoot photography, social content, events, drone footage and ads, and I build websites. <a href="/services.html">See all services →</a></p></div></details>
+      <details><summary>How long until I get my video?<i aria-hidden="true"></i></summary><div><p>It all depends on what you and I plan on the free call. The bigger the project, the longer it takes, and I'll go over timing with you before anything starts.</p></div></details>
+      <details><summary>Where do you shoot?<i aria-hidden="true"></i></summary><div><p>I'm based in Iowa and ready to shoot anywhere and everywhere.</p></div></details>
+    </div>
+  </section>
+
+  <!-- CLOSER -->
+  <section class="closer dark" data-theme="dark">
+    <p class="mono label">[ 06 ] next_step</p>
+    <h2 class="closer-title">Let's make<br>something.</h2>
+    <a class="pill pill-red big" href="/booking.html">Book a free call <span aria-hidden="true">→</span></a>
+  </section>
+</main>
+
+<footer class="ftr dark" data-theme="dark">
+  <span>E&amp;B Studios · Elevate &amp; Brand</span>
+  <!-- Links come from src/site.js. Any left empty there stay hidden on the live site. -->
+  <div class="ftr-links"><a data-contact="instagram" href="#" target="_blank" rel="noopener">Instagram</a><a data-contact="youtube" href="#" target="_blank" rel="noopener">YouTube</a><a data-contact="tiktok" href="#" target="_blank" rel="noopener">TikTok</a><a data-contact="email" data-show-address href="#">Email</a></div>
+  <span>© <span data-year>2026</span></span>
+</footer>
+
+<!-- the glass lens (three.js, src/lens.js) -->
+<canvas class="lens-canvas" id="lens" aria-hidden="true"></canvas>
+<div class="intro-cover" id="intro-cover" aria-hidden="true"></div>
+<div class="intro-red" id="intro-red" aria-hidden="true"></div>
+<!-- pixels breaking off (the smash and the opening boom) -->
+<canvas class="shards" id="shards" aria-hidden="true"></canvas>
+<!-- cursor dot -->
+<div class="cur" id="cur" aria-hidden="true"><span class="cur-label"></span></div>
+
 </body>
 </html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E&amp;B Studios — Logo animation</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600&family=Syne:wght@800&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/intro-CjIox4Gw.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/gsap-7O0DPNu3.js">
+  <link rel="stylesheet" crossorigin href="/assets/intro-BT2KC719.css">
+</head>
+<body>
+  <main class="stage" id="stage" aria-label="E&amp;B Studios logo animation">
+    <!-- one "inflate" filter per letter is added here by intro.js -->
+    <svg class="defs" aria-hidden="true" width="0" height="0"><defs id="defs"></defs></svg>
+
+    <!-- camera viewfinder details -->
+    <div class="hud" aria-hidden="true">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <span class="hud-txt top-l"><i class="rec-dot"></i>REC</span>
+      <span class="hud-txt top-r">4K · 24 FPS</span>
+      <span class="hud-txt bot-l" id="tc">00:00:00:00</span>
+      <span class="hud-txt bot-r">Video &amp; photo production</span>
+      <span class="cross"></span>
+    </div>
+
+    <h1 class="logo" id="logo">
+      <span class="word w1" aria-hidden="true"><span class="ch" data-max="0.85">E</span><span class="ch amp" data-max="0.55">&amp;</span><span class="ch" data-max="0.7">B</span></span>
+      <span class="word w2" aria-hidden="true"><span class="ch">S</span><span class="ch">T</span><span class="ch">U</span><span class="ch">D</span><span class="ch">I</span><span class="ch">O</span><span class="ch">S</span></span>
+      <span class="sr">E&amp;B Studios</span>
+    </h1>
+
+    <!-- the bar it loads into -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="bar"><span class="fill" id="fill"></span></div>
+      <span class="pct" id="pct">0%</span>
+    </div>
+
+    <!-- what it loads into: the website's own look -->
+    <div class="reveal" id="reveal" aria-hidden="true">
+      <div class="site-logo" id="site-logo"><span class="sl">E&amp;B</span><span class="sl dot">.</span><span class="sl">STUDIOS</span></div>
+      <p class="site-tag" id="site-tag">Stories, shot <span class="hl">loud.</span></p>
+    </div>
+
+    <button class="replay" id="replay">Play again</button>
+  </main>
+</body>
+</html>

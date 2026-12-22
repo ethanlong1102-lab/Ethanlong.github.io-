@@ -1,110 +1,105 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="space">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Work — E&amp;B Studios</title>
-  <meta name="description" content="Drone, event, social media and commercial work from E&B Studios." />
-  <script>document.documentElement.classList.add("js");</script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selected work — E&amp;B Studios</title>
+  <meta name="description" content="Films, brand content and photography by E&amp;B Studios. Spin through the work and play any project.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="E&amp;B Studios">
+  <meta property="og:title" content="Selected work — E&amp;B Studios">
+  <meta property="og:description" content="Films, brand content and photography by E&amp;B Studios. Spin through the work and play any project.">
+  <meta property="og:image" content="https://enbstudios.com/og.jpg">
+  <link rel="canonical" href="https://enbstudios.com/work.html">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
+  <!-- arriving from a work card on Home: keep the title hidden until its pixels slide in and build it -->
+  <script>try { var b = JSON.parse(sessionStorage.getItem('eb-trail') || 'null'); if (b && Date.now() - b.at < 8000 && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('arrive'); } catch (e) {}</script>
+  <script type="module" crossorigin src="/assets/work-BvsDzol2.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/gsap-7O0DPNu3.js">
+  <link rel="modulepreload" crossorigin href="/assets/chrome-CExsLDp6.js">
+  <link rel="modulepreload" crossorigin href="/assets/pixelwipe-WS5c5gSM.js">
+  <link rel="stylesheet" crossorigin href="/assets/chrome-Cub5935_.css">
+  <link rel="stylesheet" crossorigin href="/assets/work-CHHAAwNx.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="progress" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="index.html" class="logo" aria-label="E&amp;B Studios home"><span class="logo-mark">E&amp;B</span><span class="logo-word">STUDIOS</span></a>
-      <nav class="nav" aria-label="Primary">
-        <a class="navl" href="index.html">Home</a>
-        <a class="navl" href="work.html" aria-current="page">Work</a>
-        <a class="navl" href="offers.html">Offers</a>
-        <a class="navl" href="consult.html">Consult</a>
-      </nav>
-      <a class="btn btn-lime btn-sm" href="consult.html">Book a consult</a>
+<header class="hdr" id="hdr">
+  <a class="hdr-logo" href="/">E&amp;B Studios</a>
+  <nav class="hdr-nav" aria-label="Main">
+    <a href="/">Home</a><a href="/services.html">Services</a><a href="/#about">About</a><a href="/#faq">FAQ</a>
+  </nav>
+  <div class="hdr-end">
+    <button class="sound" id="sound" type="button" aria-pressed="true"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sound-label">Sound on</span></button>
+    <a class="pill pill-red" href="/booking.html">Book a free call</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-head work-head" data-theme="light">
+    <p class="mono label">[ work ] selected_work · <span id="orbit-total">8</span> projects</p>
+    <h1 class="page-title split-chars">Work</h1>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter on" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="brand" aria-pressed="false">Brand films</button><button class="filter" data-filter="film" aria-pressed="false">Short films</button><button class="filter" data-filter="event" aria-pressed="false">Events</button><button class="filter" data-filter="photo" aria-pressed="false">Photography</button><button class="filter" data-filter="drone" aria-pressed="false">Drone</button><button class="filter" data-filter="web" aria-pressed="false">Websites</button>
     </div>
-  </header>
+  </section>
 
-  <main id="main" class="wrap">
-    <section class="work-hero">
-      <div class="meta-row rv" data-rv>
-        <span class="with-dot"><span class="dot" aria-hidden="true"></span><span>THE ARCHIVE</span></span>
-        <span class="muted">VIDEO · PHOTO · DRONE · SOCIAL</span>
+  <!-- The carousel = all your work. Drag, use the arrows, or let it drift.
+       Click a side card to bring it to the front; click the front card to play its video.
+       data-cat decides which filter shows the card: brand, film, event, photo, drone or web.
+       A filter with no projects in it hides itself.
+       For each project: put a still inside the card as <img src="/media/....jpg" alt="">, and set data-video
+       to a YouTube or Vimeo link, or an MP4 or photo in /public/media (e.g. /media/project.mp4).
+       Optional: data-preview="/media/clip.mp4" plays a short muted loop when the card is at the front. -->
+  <section class="orbit-wrap" data-theme="light">
+    <div class="orbit" id="orbit">
+      <div class="orbit-stage">
+      <a class="orb" href="#" data-video="/media/lights-day-to-night.mp4" data-cat="brand" data-cursor="play"><img src="/media/lights-day-to-night.jpg" alt="House at dusk with coloured roofline lights"><span class="orb-cap"><span class="mono">Innovative Lights</span><b>Day to Night</b></span></a>
+      <a class="orb" href="#" data-video="/media/tattoo-session.mp4" data-cat="brand" data-cursor="play"><img src="/media/tattoo-session.jpg" alt="Tattoo artist in a yellow cap smiling at a stencil under a neon skull sign"><span class="orb-cap"><span class="mono">Tattoo studio</span><b>Tattoo Session</b></span></a>
+      <a class="orb" href="#" data-video="/media/lookout.jpg" data-cat="photo" data-cursor="view"><img src="/media/lookout.jpg" alt="Woman holding up a young boy as he looks through a park viewfinder" style="object-position: 42% 50%"><span class="orb-cap"><span class="mono">Photography</span><b>The Lookout</b></span></a>
+      <a class="orb" href="#" data-video="/media/experimental-film.mp4" data-cat="film" data-cursor="play"><img src="/media/experimental-film.jpg" alt="Young man looking down at a playing card in his hand"><span class="orb-cap"><span class="mono">Short film</span><b>Experimental Film</b></span></a>
+      <a class="orb" href="#" data-video="/media/inner-gold.mp4" data-cat="web" data-cursor="play"><img src="/media/inner-gold-work.jpg" alt="Inner Gold jewelry shop homepage, before and after the redesign"><span class="orb-cap"><span class="mono">Website concept</span><b>Inner Gold</b></span></a>
+      <a class="orb" href="#" data-video="/media/lights-pitch.mp4" data-cat="brand" data-cursor="play"><img src="/media/lights-pitch.jpg" alt="House at night with red and green roofline lights and wrapped porch columns"><span class="orb-cap"><span class="mono">Innovative Lights</span><b>The Pitch</b></span></a>
+      <a class="orb" href="#" data-video="/media/interview.mp4" data-preview="/media/interview-loop.mp4" data-cat="brand" data-cursor="play"><img src="/media/interview.jpg" alt="Man in a plaid shirt talking with his hands during a sit-down interview" style="object-position: 76% 50%"><span class="orb-cap"><span class="mono">Documentary</span><b>The Interview</b></span></a>
+      <a class="orb" href="#" data-video="/media/lights-install.mp4" data-cat="brand" data-cursor="play"><img src="/media/lights-install.jpg" alt="House at night with purple and orange roofline lights"><span class="orb-cap"><span class="mono">Innovative Lights</span><b>The Install</b></span></a>
       </div>
-      <h1 class="h1">
-        <span class="lift" data-rv><span>Work we've put</span></span>
-        <span class="lift" data-rv style="--d:.12s"><span>our <em class="mark" data-rv><span data-wave="0.07">name</span></em> on.</span></span>
-      </h1>
-      <p class="lede rv" data-rv style="--d:.14s">Four ways we shoot, each with its own page. Most projects run as one package, made by the same hands.</p>
-    </section>
-
-    <section class="section-last" aria-label="Kinds of work">
-      <div class="hub">
-        <a class="hub-tile rv" data-rv href="drone.html">
-          <img src="assets/img/il-aerial-night.jpg" alt="" />
-          <span class="veil"></span>
-          <span class="meta">
-            <h2>Drone work</h2>
-            <p>Night passes, dusk exteriors and aerials that show a property the way the ground never can.</p>
-            <span class="go">SEE DRONE WORK →</span>
-          </span>
-        </a>
-
-        <a class="hub-tile rv" data-rv style="--d:.08s" href="events.html">
-          <img src="assets/img/carshow-mustang.jpg" alt="" />
-          <span class="veil"></span>
-          <span class="meta">
-            <h2>Event work</h2>
-            <p>Shows, gatherings and the days worth remembering — shot fast, delivered as a set you can post.</p>
-            <span class="go">SEE EVENT WORK →</span>
-          </span>
-        </a>
-
-        <a class="hub-tile rv" data-rv style="--d:.16s" href="social.html">
-          <img src="assets/img/tattoo-1.jpg" alt="" />
-          <span class="veil"></span>
-          <span class="meta">
-            <h2>Social media</h2>
-            <p>Short-form built for the feed — vertical, quick and made in runs rather than one-offs.</p>
-            <span class="go">SEE SOCIAL WORK →</span>
-          </span>
-        </a>
-
-        <a class="hub-tile rv" data-rv style="--d:.24s" href="commercial.html">
-          <img src="assets/img/il-firehouse-night.jpg" alt="" />
-          <span class="veil"></span>
-          <span class="meta">
-            <h2>Commercial</h2>
-            <p>Brand films, install stories and interviews — the pieces that explain what a business actually does.</p>
-            <span class="go">SEE COMMERCIAL WORK →</span>
-          </span>
-        </a>
+      <div class="orbit-ctrl">
+        <button class="round" id="orbit-prev" aria-label="Previous project">←</button>
+        <span class="mono orbit-count" id="orbit-count" aria-live="polite">01 / 08</span>
+        <button class="round round-ink" id="orbit-next" aria-label="Next project">→</button>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section-last">
-      <div class="cta-panel rv" data-rv>
-        <div>
-          <h2>Want yours in here?</h2>
-          <p>Thirty minutes on a call and we'll tell you exactly what your version of this looks like — then we'll go over the plan and pricing with you.</p>
-        </div>
-        <div class="align-end">
-          <a class="btn btn-lime btn-lg" href="consult.html">Book a consult <span class="ar">→</span></a>
-          <p class="note-dark">FREE · 30 MIN · NO CARD</p>
-        </div>
-      </div>
-    </section>
-  </main>
+  <section class="closer dark" data-theme="dark">
+    <p class="mono label">[ next ] your_project</p>
+    <h2 class="closer-title">Want one<br>like these?</h2>
+    <a class="pill pill-red big" href="/booking.html">Book a free call <span aria-hidden="true">→</span></a>
+  </section>
+</main>
 
-  <footer class="site-footer">
-    <span>© <span data-year>2026</span> E&amp;B Studios</span>
-    <a class="mono" data-email href="mailto:ethanlong1102@gmail.com">ethanlong1102@gmail.com</a>
-  </footer>
+<footer class="ftr dark" data-theme="dark">
+  <span>E&amp;B Studios · Elevate &amp; Brand</span>
+  <!-- Links come from src/site.js. Any left empty there stay hidden on the live site. -->
+  <div class="ftr-links"><a data-contact="instagram" href="#" target="_blank" rel="noopener">Instagram</a><a data-contact="youtube" href="#" target="_blank" rel="noopener">YouTube</a><a data-contact="tiktok" href="#" target="_blank" rel="noopener">TikTok</a><a data-contact="email" data-show-address href="#">Email</a></div>
+  <span>© <span data-year>2026</span></span>
+</footer>
 
-  <script src="script.js"></script>
+<!-- Video player: the card you click opens up to fill the screen -->
+<dialog class="player" id="player" aria-label="Project video">
+  <div class="player-top mono"><span id="player-type"></span><button class="player-close" id="player-close" type="button">close ✕</button></div>
+  <div class="player-box" id="player-box">
+    <div class="player-frame" id="player-frame"></div>
+    <p class="player-title" id="player-title"></p>
+  </div>
+</dialog>
+<div class="cur" id="cur" aria-hidden="true"><span class="cur-label"></span></div>
+
 </body>
 </html>
